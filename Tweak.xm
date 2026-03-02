@@ -34,13 +34,13 @@ static const void *BWADelegateProxyKey = &BWADelegateProxyKey;
 static void BWAEnsureLogSetup(void) {
     static dispatch_once_t onceToken;
     dispatch_once(&onceToken, ^{
-        NSString *logDir = @"/var/mobile/Documents/BlockWAUpdates";
+        NSString *logDir = @"/var/mobile/Documents/WAFix";
         [[NSFileManager defaultManager] createDirectoryAtPath:logDir withIntermediateDirectories:YES attributes:nil error:nil];
         BWALogPath = [logDir stringByAppendingPathComponent:@"whatsapp.log"];
         [@"" writeToFile:BWALogPath atomically:YES encoding:NSUTF8StringEncoding error:nil];
         BWADateFmt = [[NSDateFormatter alloc] init];
         [BWADateFmt setDateFormat:@"yyyy-MM-dd HH:mm:ss.SSS"];
-        BWALogQueue = dispatch_queue_create("com.blockwaupdates.log", DISPATCH_QUEUE_SERIAL);
+        BWALogQueue = dispatch_queue_create("com.wafix.log", DISPATCH_QUEUE_SERIAL);
     });
 }
 
@@ -998,7 +998,7 @@ static void BWAPerformExistFallback(NSURLRequest *request, void (^completion)(NS
 // =========================================================================
 %ctor {
     BWAEnsureLogSetup();
-    BWALog(@"===== BlockWAUpdates tweak loaded =====");
+    BWALog(@"===== WAFix tweak loaded =====");
     BWALog(@"Spoofed version: %@ (%u.%u.%u.%u) iOS: %@ Device: %@",
            kSpoofedVersionStr, kVerPrimary, kVerSecondary, kVerTertiary, kVerQuaternary,
            kSpoofediOSVersion, kSpoofedDeviceUA);
@@ -1032,5 +1032,5 @@ static void BWAPerformExistFallback(NSURLRequest *request, void (^completion)(NS
         }
     }
     
-    BWALog(@"===== BlockWAUpdates setup complete =====");
+    BWALog(@"===== WAFix setup complete =====");
 }

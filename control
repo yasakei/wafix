@@ -1,0 +1,9 @@
+Package: com.yasakei.wafix
+Name: Fix Whatsapp
+Depends: mobilesubstrate
+Version: 0.1
+Architecture: iphoneos-arm
+Description: Brings WhatsApp back to a working state on iOS 10
+Maintainer: yasakei
+Author: yasakei
+Section: Tweaks
